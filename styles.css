@@ -1595,3 +1595,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .site-credit-mark span { font-size: 1.8rem; }
   .site-credit-link { grid-column: 1; }
 }
+
+/* Existing arrival photos on the paired snorkeling guides. */
+.snorkeling-arrival figure { margin: 0; }
+.snorkeling-arrival .arrival-photo {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  margin-bottom: 16px;
+}

@@ -201,3 +201,30 @@ test("booking drafts match the activity and do not assert unconfirmed pricing", 
   assert.doesNotMatch(html, /\$75|"contactOption":\s*"TollFree"|Gear included\./);
   assert.match(html, /Historical|dated community records/i);
 });
+
+test("snorkeling translations reciprocate and structured answers match visible copy", async () => {
+  const pages = [snorkelingPage, await readFile(path.join(rootDir, "es", "snorkel-los-cobanos.html"), "utf8")];
+  const routes = ["snorkeling-el-salvador.html", "es/snorkel-los-cobanos.html"];
+  for (const [i, page] of pages.entries()) {
+    assert.ok(page.includes(`<link rel="canonical" href="https://los-cobanos.com/${routes[i]}">`));
+    for (const [j, lang] of ["en", "es"].entries()) {
+      assert.ok(page.includes(`hreflang="${lang}" href="https://los-cobanos.com/${routes[j]}"`));
+    }
+    const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const answers = graph["@graph"].find(item => item["@type"] === "FAQPage").mainEntity;
+    assert.equal(answers.length, 6);
+    const visibleFaqs = page.match(/<section id="faq"[\s\S]*?<\/section>/)[0];
+    for (const answer of answers) {
+      assert.ok(visibleFaqs.includes(`<h3>${answer.name}</h3>`));
+      assert.ok(visibleFaqs.includes(`<p>${answer.acceptedAnswer.text}</p>`));
+    }
+    const links = [...page.matchAll(/href="(https:\/\/wa\.me\/[^\"]+)"/g)].map(match => match[1]);
+    assert.equal(links.length, 2);
+    assert.equal(new Set(links).size, 1, "Hero and final CTA should use the same activity draft");
+    assert.equal(new URL(links[0]).pathname, "/50364441869");
+    assert.ok(new URL(links[0]).searchParams.get("text").includes(i === 0 ? "duration" : "duración"));
+    assert.doesNotMatch(page, /\$75|guaranteed visibility|equipo incluido gratis/i);
+    assert.ok(sitemap.includes(`<loc>https://los-cobanos.com/${routes[i]}</loc>`));
+  }
+  assert.ok(spanishPage.includes('href="/es/snorkel-los-cobanos.html"'));
+});

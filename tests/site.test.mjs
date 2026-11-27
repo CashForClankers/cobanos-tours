@@ -228,3 +228,34 @@ test("snorkeling translations reciprocate and structured answers match visible c
   }
   assert.ok(spanishPage.includes('href="/es/snorkel-los-cobanos.html"'));
 });
+
+test("whale season, FAQ answers and inquiry links are consistent in both languages", async () => {
+  const spanishWhales = await readFile(path.join(rootDir, "es", "ballenas-los-cobanos.html"), "utf8");
+  const englishRoute = "whale-watching-el-salvador.html";
+  const spanishRoute = "es/ballenas-los-cobanos.html";
+  for (const [page, route, season, draftWord] of [
+    [whalesPage, englishRoute, "November to March", "whale watching"],
+    [spanishWhales, spanishRoute, "noviembre y marzo", "ballenas"]
+  ]) {
+    assert.ok(page.includes(`rel="canonical" href="https://los-cobanos.com/${route}"`));
+    assert.ok(sitemap.includes(`<loc>https://los-cobanos.com/${route}</loc>`));
+    for (const [lang, alternate] of [["en", englishRoute], ["es", spanishRoute], ["es-SV", spanishRoute], ["x-default", englishRoute]]) {
+      assert.ok(page.includes(`hreflang="${lang}" href="https://los-cobanos.com/${alternate}"`));
+    }
+    const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const answers = graph["@graph"].find(node => node["@type"] === "FAQPage").mainEntity;
+    const visible = page.match(/<section id="faq"[\s\S]*?<\/section>/)[0];
+    assert.ok(visible.includes(season));
+    assert.ok(visible.includes("ambiente.gob.sv/practicas-para-avistamiento-responsable-de-cetaceos/"));
+    for (const { name, acceptedAnswer } of answers) {
+      assert.ok(visible.includes(`<h3>${name}</h3>`));
+      assert.ok(visible.includes(`<p>${acceptedAnswer.text}</p>`));
+    }
+    const links = [...page.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)].map(match => match[1]);
+    assert.equal(links.length, 2);
+    assert.equal(new Set(links).size, 1);
+    assert.equal(new URL(links[0]).pathname, "/50364441869");
+    assert.ok(new URL(links[0]).searchParams.get("text").includes(draftWord));
+  }
+  assert.ok(spanishPage.includes(`href="/${spanishRoute}"`));
+});

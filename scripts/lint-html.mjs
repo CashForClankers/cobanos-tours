@@ -15,7 +15,8 @@ const publicPages = [
   "what-to-do-in-los-cobanos.html",
   path.join("es", "index.html"),
   path.join("es", "historia-natural.html"),
-  path.join("es", "snorkel-los-cobanos.html")
+  path.join("es", "snorkel-los-cobanos.html"),
+  path.join("es", "ballenas-los-cobanos.html")
 ];
 
 for (const relativePath of publicPages) {

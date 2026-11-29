@@ -14,6 +14,12 @@ function card(clip, lang) {
   const watch = "https://www.youtube.com/watch?v=" + clip.id;
   const play = lang === "es" ? "Reproducir" : "Play";
   const youtube = lang === "es" ? "Ver en YouTube" : "Watch on YouTube";
+  let highlightLink = "";
+  if (clip.shortId) {
+    if (!/^[\w-]{11}$/.test(clip.shortId)) throw new Error("Invalid Short ID for " + clip.poster);
+    const label = lang === "es" ? "Ver el resumen" : "Watch the highlight";
+    highlightLink = ` · <a href="https://www.youtube.com/shorts/${clip.shortId}">${label}<span class="whale-sr"> · ${escape(title)}</span></a>`;
+  }
   return `          <figure class="whale-film${clip.width < clip.height ? " whale-film-portrait" : ""}">
             <div class="whale-film-screen">
               <a class="whale-poster" href="${watch}" aria-label="${play} · ${escape(title)} (${duration})">
@@ -24,7 +30,7 @@ function card(clip, lang) {
             <figcaption>
               <h3>${escape(title)}</h3>
               <p>${escape(caption)}</p>
-              <a href="${watch}">${youtube}<span class="whale-sr"> · ${escape(title)}</span></a>
+              <a href="${watch}">${youtube}<span class="whale-sr"> · ${escape(title)}</span></a>${highlightLink}
             </figcaption>
           </figure>`;
 }

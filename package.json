@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "node scripts/lint-html.mjs && node scripts/lint-css.mjs",
+    "gallery": "node scripts/whale-gallery.mjs",
+    "lint": "node scripts/lint-html.mjs && node scripts/lint-css.mjs && node scripts/whale-gallery.mjs --check",
     "test": "node --test",
     "build": "node scripts/build.mjs",
     "check": "npm run lint && npm test && npm run build",

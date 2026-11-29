@@ -212,9 +212,12 @@ body.lang-es [data-lang="es"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    linear-gradient(160deg, rgba(13, 40, 24, 0.82) 0%, rgba(10, 31, 46, 0.72) 50%, rgba(13, 53, 82, 0.68) 100%),
-    url("images/sunset.jpg") center / cover no-repeat;
+  --hero-shade: linear-gradient(160deg, rgba(13, 40, 24, 0.82) 0%, rgba(10, 31, 46, 0.72) 50%, rgba(13, 53, 82, 0.68) 100%);
+  background: var(--hero-shade), url("images/sunset.jpg") center / cover no-repeat;
+  background-image: var(--hero-shade), image-set(
+    url("images/sunset.avif") type("image/avif"),
+    url("images/sunset.jpg") type("image/jpeg")
+  );
   text-align: center;
   color: var(--white);
   overflow: hidden;
@@ -1604,4 +1607,131 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   height: 280px;
   object-fit: contain;
   margin-bottom: 16px;
+}
+
+/* Victor's whale footage */
+.whale-feature {
+  background: #f2f2e8;
+  padding: clamp(32px, 5vw, 72px) 0;
+}
+.whale-feature-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+}
+.whale-feature img {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+.whale-feature h2,
+.whale-films h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.whale-feature h2 { margin-bottom: 20px; }
+.whale-feature a {
+  font-weight: 700;
+  color: var(--green-700);
+  text-underline-offset: 0.27em;
+}
+.whale-feature a::after {
+  content: "";
+  position: absolute;
+  inset: 0 24px;
+}
+.whale-films {
+  color: var(--white);
+  background: #102d33;
+  padding: clamp(44px, 6vw, 80px) 0;
+}
+.whale-films header {
+  max-width: 53rem;
+  margin-bottom: 26px;
+}
+.whale-films header p {
+  margin-top: 12px;
+  color: #d4e8e3;
+}
+.whale-film-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  gap: clamp(18px, 3vw, 36px);
+}
+.whale-film-grid figure { min-width: 0; }
+.whale-film-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #06191e;
+  aspect-ratio: 16 / 9;
+}
+.whale-film-portrait .whale-film-screen { aspect-ratio: 64 / 63; }
+.whale-film-screen iframe,
+.whale-film-screen img,
+.whale-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.whale-film-screen img { object-fit: cover; }
+.whale-film-portrait img { object-position: 50% 72%; }
+.whale-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.whale-poster:focus-visible {
+  outline: 4px solid var(--white);
+  outline-offset: -6px;
+}
+.whale-play-label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  background: #071e25;
+  color: white;
+  font-weight: 700;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+.whale-play-label::before {
+  content: "";
+  border-block: 5px solid transparent;
+  border-inline-start: 8px solid currentColor;
+}
+.whale-film-grid h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  line-height: 1.2;
+  margin: 15px 0 6px;
+}
+.whale-film-grid figcaption p { color: #d4e8e3; }
+.whale-film-grid figcaption a {
+  color: #b2eacc;
+  font-size: .88rem;
+  text-underline-offset: .22em;
+}
+.whale-films a:focus-visible { outline-color: var(--white); }
+@media (max-width: 640px) {
+  .whale-feature-inner, .whale-film-grid { grid-template-columns: 1fr; }
+  .whale-feature-inner { gap: 18px; }
+  .whale-feature h2 { margin-bottom: 12px; }
+  .whale-film-grid { gap: 28px; }
+  .whale-film-portrait .whale-film-screen { aspect-ratio: 4 / 5; }
 }

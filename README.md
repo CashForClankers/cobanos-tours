@@ -71,6 +71,7 @@ npm run serve:dist
 - Keep contact details, meeting-point coordinates, and booking links current.
 - Preserve the bilingual English and Spanish paths when editing navigation.
 - Keep factual claims traceable to files under `docs/`.
+- To add a whale video, save a still from the clip in `images/whales/`, add its YouTube ID, poster dimensions, duration and both translations to `scripts/whale-clips.json`, and run `npm run gallery`. Commit both regenerated whale guides with the clip record and poster. The gallery works as static watch links and loads a player when a visitor presses play.
 
 ## How production deploys
 

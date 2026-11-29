@@ -31,7 +31,8 @@ for (const relativePath of publicPages) {
   assert.ok(!/on(click|change|submit|keydown)\s*=/i.test(html), `${relativePath} must not use inline event handlers.`);
   assert.ok(!/<style[\s>]/i.test(html), `${relativePath} must keep styles in styles.css.`);
   assert.ok(!/\sstyle="/i.test(html), `${relativePath} must not use inline style attributes.`);
-  assert.ok(!/youtu\.?be|youtube\.com/i.test(html), `${relativePath} must not link directly to YouTube.`);
+  const outsideGallery = html.replace(/<!-- whale gallery: start -->[\s\S]*?<!-- whale gallery: end -->/, "");
+  assert.ok(!/youtu\.?be|youtube\.com/i.test(outsideGallery), `${relativePath} must keep YouTube links inside Victor's gallery.`);
   assert.match(html, /<title>.+<\/title>/i, `${relativePath} needs a title.`);
   assert.match(html, /<meta name="description" content="[^"]+"/i, `${relativePath} needs a meta description.`);
   assert.match(html, /<link rel="canonical" href="https:\/\/los-cobanos\.com\//i, `${relativePath} must use the los-cobanos.com canonical domain.`);

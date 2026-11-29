@@ -19,6 +19,7 @@ Many of the strongest primary sources for Los Cóbanos are in Spanish. The Engli
    Notes:
    - Describes Los Cóbanos as volcanic rocky reef habitat with reef-building corals such as `Porites lobata` and `Pocillopora spp`.
    - Mentions vertebrates and fishes in the zone including `Paranthias colonus`, `Scarus perrico`, `Zanclus cornutus`, and humpback whales in the dry season.
+   - On printed page 14 the report lists “mero rojo” under the historical name `Paranthias colonus`. The visitor guide uses the current name `Cephalopholis colonus` and its English common name, Pacific creolefish. [National report, p. 14](https://www.cbd.int/doc/world/sv/sv-nr-04-es.pdf#page=17) · [Smithsonian species account](https://biogeodb.stri.si.edu/sftep/en/thefishes/species/1137) · [OBIS synonym](https://obis.org/taxon/282083).
 
 3. Visit El Salvador, `Buceo y Snorkel en El Salvador: Guía de los Mejores Sitios`
    URL: https://www.visitelsalvador.ai/blog/plongee-snorkeling-salvador-guide-complet?lang=es

@@ -94,3 +94,43 @@ test("tour actions align within rows and translated layouts remain usable", asyn
     expect(await coffee.evaluate(card => card.scrollHeight <= card.clientHeight + 1)).toBe(true);
   }
 });
+
+test("whale posters open the matching player only when chosen", async ({ page }) => {
+  const playerRequests = [];
+  await page.route("https://www.youtube-nocookie.com/embed/**", route => {
+    playerRequests.push(new URL(route.request().url()).pathname);
+    return route.fulfill({ contentType: "text/html", body: "<title>Player</title>" });
+  });
+  for (const route of ["/whale-watching-el-salvador.html", "/es/ballenas-los-cobanos.html"]) {
+    await page.goto(route + "#whale-videos");
+    const gallery = page.locator("#whale-videos");
+    const posters = gallery.locator("a.whale-poster");
+    const first = posters.first();
+    await expect(first).toBeVisible();
+    await expect(gallery.locator("iframe")).toHaveCount(0);
+    const links = await posters.evaluateAll(items => items.map(a => new URL(a.href).searchParams.get("v")));
+    await first.focus();
+    await first.press("Enter");
+    await expect(gallery.locator("iframe")).toHaveAttribute("src", new RegExp("/embed/" + links[0] + "\\?"));
+    await posters.first().click();
+    await expect(gallery.locator("iframe")).toHaveCount(1);
+    await expect(gallery.locator("iframe")).toHaveAttribute("src", new RegExp("/embed/" + links[1] + "\\?"));
+    await expect(gallery.locator("figure").first().locator("a.whale-poster")).toBeVisible();
+    await expect.poll(() => [...playerRequests]).toEqual(links.slice(0, 2).map(id => "/embed/" + id));
+    playerRequests.length = 0;
+  }
+});
+
+test("the homepage feature opens the gallery in the visitor's language", async ({ page }) => {
+  await page.goto("/");
+  const feature = page.locator("#whale-films");
+  await expect(feature.getByRole("link")).toHaveCount(1);
+  await expect(feature.getByRole("link")).toHaveAttribute("href", "/whale-watching-el-salvador.html#whale-videos");
+  await page.getByRole("button", { name: /Cambiar a español/i }).click();
+  await expect(feature.getByRole("link")).toHaveCount(1);
+  await expect(feature.getByRole("link")).toHaveAttribute("href", "/es/ballenas-los-cobanos.html#whale-videos");
+  await page.goto("/es/");
+  await page.locator("#whale-films").getByRole("link").click();
+  await expect(page.locator("#whale-videos")).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "Ojo con la cola" })).toBeVisible();
+});

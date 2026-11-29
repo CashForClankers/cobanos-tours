@@ -104,6 +104,11 @@ test("whale posters open the matching player only when chosen", async ({ page })
   for (const route of ["/whale-watching-el-salvador.html", "/es/ballenas-los-cobanos.html"]) {
     await page.goto(route + "#whale-videos");
     const gallery = page.locator("#whale-videos");
+    const heading = gallery.locator("h2");
+    const permalink = heading.getByRole("link");
+    await expect(permalink).toHaveAttribute("href", "#whale-videos");
+    await permalink.click();
+    await expect(heading).toBeInViewport();
     const posters = gallery.locator("a.whale-poster");
     const first = posters.first();
     await expect(first).toBeVisible();
@@ -132,5 +137,5 @@ test("the homepage feature opens the gallery in the visitor's language", async (
   await page.goto("/es/");
   await page.locator("#whale-films").getByRole("link").click();
   await expect(page.locator("#whale-videos")).toBeInViewport();
-  await expect(page.getByRole("heading", { name: "Ojo con la cola" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "El coletazo" })).toBeVisible();
 });

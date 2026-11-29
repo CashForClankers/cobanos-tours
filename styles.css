@@ -1655,6 +1655,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   max-width: 53rem;
   margin-bottom: 26px;
 }
+.whale-permalink { color: inherit; text-decoration: none; }
+.whale-permalink span { color: #a8c9bf; font-size: 0.55em; vertical-align: middle; }
+.whale-permalink:hover span, .whale-permalink:focus-visible span { color: white; }
 .whale-films header p {
   margin-top: 12px;
   color: #d4e8e3;

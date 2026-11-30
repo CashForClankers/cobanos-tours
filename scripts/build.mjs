@@ -25,6 +25,7 @@ const copyTargets = [
   "site.webmanifest",
   "sitemap.xml",
   "styles.css",
+  "videos",
   "whale-player.js",
   "what-to-do-in-los-cobanos.html",
   "whale-watching-el-salvador.html",

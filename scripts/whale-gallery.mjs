@@ -12,6 +12,7 @@ function card(clip, lang) {
   const { title, caption, alt } = clip[lang];
   const duration = Math.floor(clip.seconds / 60) + ":" + String(clip.seconds % 60).padStart(2, "0");
   const watch = "https://www.youtube.com/watch?v=" + clip.id;
+  const siteVideo = clip.siteVideo ? ` data-video-src="${escape(clip.siteVideo)}"` : "";
   const play = lang === "es" ? "Reproducir" : "Play";
   const youtube = lang === "es" ? "Ver en YouTube" : "Watch on YouTube";
   let highlightLink = "";
@@ -22,7 +23,7 @@ function card(clip, lang) {
   }
   return `          <figure class="whale-film${clip.width < clip.height ? " whale-film-portrait" : ""}">
             <div class="whale-film-screen">
-              <a class="whale-poster" href="${watch}" aria-label="${play} · ${escape(title)} (${duration})">
+              <a class="whale-poster" href="${watch}"${siteVideo} aria-label="${play} · ${escape(title)} (${duration})">
                 <img src="/images/whales/${clip.poster}" width="${clip.width}" height="${clip.height}" alt="${escape(alt)}" loading="lazy" decoding="async">
                 <span class="whale-play-label" aria-hidden="true">${duration}</span>
               </a>

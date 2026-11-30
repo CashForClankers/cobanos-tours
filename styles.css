@@ -1675,8 +1675,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background: #06191e;
   aspect-ratio: 16 / 9;
 }
-.whale-film-portrait .whale-film-screen { aspect-ratio: 64 / 63; }
+.whale-film-portrait .whale-film-screen { aspect-ratio: 9 / 16; }
 .whale-film-screen iframe,
+.whale-film-screen video,
 .whale-film-screen img,
 .whale-poster {
   display: block;
@@ -1736,5 +1737,4 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .whale-feature-inner { gap: 18px; }
   .whale-feature h2 { margin-bottom: 12px; }
   .whale-film-grid { gap: 28px; }
-  .whale-film-portrait .whale-film-screen { aspect-ratio: 4 / 5; }
 }

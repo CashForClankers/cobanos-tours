@@ -78,7 +78,8 @@ test('all public HTML pages include one client tag and no Google tag on verifica
   for (const file of files) {
     const html = readFileSync(new URL(file, import.meta.url), 'utf8');
     const count = (html.match(/data-measurement-id="G-VQEMFY0KZ9"/g) || []).length;
-    assert.equal(count, html.includes('<body') && !file.endsWith('google-site-verification.html') ? 1 : 0, file);
+    const redirect = file === '../es/whale-watching-el-salvador.html';
+    assert.equal(count, html.includes('<body') && !redirect && !file.endsWith('google-site-verification.html') ? 1 : 0, file);
   }
 });
 

@@ -112,18 +112,29 @@ test("whale posters open the matching player only when chosen", async ({ page })
     const posters = gallery.locator("a.whale-poster");
     const first = posters.first();
     await expect(first).toBeVisible();
-    await expect(gallery.locator("iframe")).toHaveCount(0);
+    await expect(gallery.locator("iframe, video")).toHaveCount(0);
     const links = await posters.evaluateAll(items => items.map(a => new URL(a.href).searchParams.get("v")));
     await first.focus();
     await first.press("Enter");
-    await expect(gallery.locator("iframe")).toHaveAttribute("src", new RegExp("/embed/" + links[0] + "\\?"));
+    const portrait = gallery.locator("video");
+    await expect(portrait).toHaveAttribute("src", "/videos/whale-tail.mp4");
+    await expect.poll(() => portrait.evaluate(v => v.videoWidth)).toBe(720);
+    const bounds = await portrait.boundingBox();
+    expect(bounds.width / bounds.height).toBeCloseTo(9 / 16, 2);
     await posters.first().click();
     await expect(gallery.locator("iframe")).toHaveCount(1);
+    await expect(portrait).toHaveCount(0);
     await expect(gallery.locator("iframe")).toHaveAttribute("src", new RegExp("/embed/" + links[1] + "\\?"));
     await expect(gallery.locator("figure").first().locator("a.whale-poster")).toBeVisible();
-    await expect.poll(() => [...playerRequests]).toEqual(links.slice(0, 2).map(id => "/embed/" + id));
+    await expect.poll(() => [...playerRequests]).toEqual(["/embed/" + links[1]]);
     playerRequests.length = 0;
   }
+});
+
+test("the shared Spanish gallery URL opens at the gallery heading", async ({ page }) => {
+  await page.goto("/es/whale-watching-el-salvador.html#whale-videos");
+  await expect(page).toHaveURL(/\/es\/ballenas-los-cobanos\.html#whale-videos$/);
+  await expect(page.locator("#whale-videos h2")).toBeInViewport();
 });
 
 test("the homepage feature opens the gallery in the visitor's language", async ({ page }) => {

@@ -1737,4 +1737,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .whale-feature-inner { gap: 18px; }
   .whale-feature h2 { margin-bottom: 12px; }
   .whale-film-grid { gap: 28px; }
+  .whale-film-portrait .whale-film-screen {
+    max-width: calc((100svh - 100px) * 9 / 16);
+    margin-inline: auto;
+  }
 }

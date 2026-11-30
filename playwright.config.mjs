@@ -10,7 +10,7 @@ export default defineConfig({
     screenshot: "only-on-failure"
   },
   webServer: {
-    command: "npm run build && python3 -m http.server 4173 -d dist",
+    command: "npm run build && npm run serve:dist",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: false,
     timeout: 120000
